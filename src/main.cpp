@@ -171,8 +171,7 @@ void setup() {
   }
   
   limpaTela();
-  escreveLinha(0, "AGUARDANDO START...");
-  escreveLinha(2, "Conectado ao MQTT");
+  escreveLinha(1, "AGUARDANDO START...");
   
   digitalWrite(ledAzu, HIGH);//pronto para começar
 }
@@ -307,7 +306,7 @@ void desarmar() {
   digitalWrite(ledVerm, LOW);
   digitalWrite(ledVerd, HIGH);
   limpaTela();
-  escreveLinha(0, " BOMBA DESARMADA! ");
+  escreveLinha(1, " BOMBA DESARMADA! ");
   escreveLinha(2, " Vitoria da Equipe! ");
 }
 
@@ -461,14 +460,14 @@ void atualizaTela(unsigned long agora) {
   if (restante < 0) restante = 0;
   int seg = (restante + 999) / 1000;
   char buf[21];
-  snprintf(buf, sizeof(buf), "TEMPO %02d:%02d ACAO %d/%d", seg / 60, seg % 60, acoesCorretas, TOTAL_ACOES);
+  snprintf(buf, sizeof(buf), "TEMPO %02d:%02d", seg / 60, seg % 60, acoesCorretas, TOTAL_ACOES);
   escreveLinha(0, buf);
 
   // linhas 1 e 2: mensagem temporaria OU dica pendente
   if (agora < msgAte) {
     escreveLinha(1, msgL1);
     escreveLinha(2, msgL2);
-    snprintf(buf, sizeof(buf), "Dicas: %d/%d", dicasReveladas, TOTAL_ACOES);
+    snprintf(buf, sizeof(buf), "ACAO: %d/%d", dicasReveladas, TOTAL_ACOES);
     escreveLinha(3, buf);
     return;
   }
@@ -488,7 +487,7 @@ void atualizaTela(unsigned long agora) {
       escreveLinha(1, "Aguardando a proxima");
       escreveLinha(2, "dica da central...");
     }
-    snprintf(buf, sizeof(buf), "Dicas: %d/%d", dicasReveladas, TOTAL_ACOES);
+    snprintf(buf, sizeof(buf), "ACAO: %d/%d", dicasReveladas, TOTAL_ACOES);
     escreveLinha(3, buf);
     return;
   }
